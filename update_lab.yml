@@ -1,0 +1,23 @@
+---
+- name: Update Homelab Infrastructure
+  hosts: all
+  become: yes
+  tasks:
+    # --- BLOCK 1: For OMV, Pi 5s, Command Center (Debian/Ubuntu) ---
+    - name: Update Apt Cache (Debian)
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+      when: ansible_os_family == "Debian"
+
+    - name: Upgrade Apt Packages (Debian)
+      apt:
+        upgrade: dist
+      when: ansible_os_family == "Debian"
+
+    # --- BLOCK 2: For Dell Laptop (Arch/CachyOS) ---
+    - name: Update Pacman System (Arch)
+      pacman:
+        update_cache: yes
+        upgrade: yes
+      when: ansible_os_family == "Archlinux"
